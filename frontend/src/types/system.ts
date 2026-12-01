@@ -33,8 +33,7 @@ export type NavSection =
   | 'change-detection'
   | 'assessments'
   | 'agents'
-  | 'response'
-  | 'settings';
+  | 'response';
 
 export type LocationSource = 'map_click' | 'manual_entry' | 'unspecified';
 

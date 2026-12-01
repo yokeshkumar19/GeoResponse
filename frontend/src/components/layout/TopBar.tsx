@@ -10,7 +10,6 @@ const SECTION_TITLES: Record<NavSection, string> = {
   assessments: 'Assessment Queue',
   agents: 'Agent Pipelines',
   response: 'Response Units',
-  settings: 'System Settings',
 };
 
 interface TopBarProps {

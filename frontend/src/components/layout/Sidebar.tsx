@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   Radio,
   ScanSearch,
-  Settings,
   X,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
@@ -17,7 +16,7 @@ interface NavItem {
   id: NavSection;
   label: string;
   icon: ComponentType<{ className?: string }>;
-  group: 'Operations' | 'Orchestration' | 'System';
+  group: 'Operations' | 'Orchestration';
   badge?: string;
 }
 
@@ -70,15 +69,9 @@ const NAV_ITEMS: NavItem[] = [
     icon: Radio,
     group: 'Orchestration',
   },
-  {
-    id: 'settings',
-    label: 'System Settings',
-    icon: Settings,
-    group: 'System',
-  },
 ];
 
-const GROUPS: Array<NavItem['group']> = ['Operations', 'Orchestration', 'System'];
+const GROUPS: Array<NavItem['group']> = ['Operations', 'Orchestration'];
 
 interface SidebarProps {
   activeSection: NavSection;
