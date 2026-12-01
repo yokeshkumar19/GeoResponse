@@ -213,8 +213,9 @@ def get_image_file(
     if not match:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Image not found.")
 
-    file_path = settings.upload_dir / match["stored_filename"]
-    if not file_path.exists():
+    base_dir = settings.upload_dir.resolve()
+    file_path = (base_dir / match["stored_filename"]).resolve()
+    if not file_path.is_relative_to(base_dir) or not file_path.exists():
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Stored image file is missing.",

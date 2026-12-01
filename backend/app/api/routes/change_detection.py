@@ -68,8 +68,9 @@ def get_change_overlay(
 ) -> FileResponse:
     """Serve the generated change-detection overlay JPEG."""
     safe_key = "".join(c for c in pair_key if c.isalnum() or c in ("_", "-"))
-    overlay_path = settings.change_detection_dir / f"{safe_key}_overlay.jpg"
-    if not overlay_path.exists():
+    base_dir = settings.change_detection_dir.resolve()
+    overlay_path = (base_dir / f"{safe_key}_overlay.jpg").resolve()
+    if not overlay_path.is_relative_to(base_dir) or not overlay_path.exists():
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Change-detection overlay not found. Run change detection first.",

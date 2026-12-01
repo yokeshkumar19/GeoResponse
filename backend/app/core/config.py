@@ -17,7 +17,11 @@ class Settings(BaseSettings):
     change_detection_dir: Path = BACKEND_ROOT / "uploads" / "change_detection"
     yolo_model_name: str = "yolov8n.pt"
     yolo_default_confidence: float = 0.25
-    cors_origins: list[str] = ["*"]
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+    cors_origin_regex: str | None = r"^https://[a-zA-Z0-9-]+\.vercel\.app$"
 
     model_config = SettingsConfigDict(
         env_file=".env",

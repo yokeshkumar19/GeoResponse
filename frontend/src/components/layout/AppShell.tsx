@@ -28,6 +28,12 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-xs font-semibold text-white"
+      >
+        Skip to main content
+      </a>
       <Sidebar
         activeSection={activeSection}
         onSelectSection={onSelectSection}
@@ -46,7 +52,7 @@ export function AppShell({
           environment={environment}
         />
 
-        <main className="flex-1 p-4 sm:p-6">
+        <main id="main-content" tabIndex={-1} className="flex-1 p-4 sm:p-6 focus:outline-none">
           <div className="mx-auto max-w-7xl">{children}</div>
         </main>
       </div>

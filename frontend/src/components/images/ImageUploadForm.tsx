@@ -150,13 +150,19 @@ export function ImageUploadForm({ onUploaded }: ImageUploadFormProps) {
       <div className="space-y-5 p-4 sm:p-5">
         {/* Image File Picker */}
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1.5">
+          <label
+            htmlFor="imagery-file-input"
+            className="block text-xs font-medium text-slate-700 mb-1.5"
+          >
             Imagery File <span className="text-red-600">*</span>
           </label>
 
           {!selectedFile ? (
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center hover:border-sky-400 hover:bg-sky-50/30 transition-colors">
-              <ImagePlus className="h-6 w-6 text-slate-400" />
+            <label
+              htmlFor="imagery-file-input"
+              className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center hover:border-sky-400 hover:bg-sky-50/30 transition-colors"
+            >
+              <ImagePlus className="h-6 w-6 text-slate-400" aria-hidden="true" />
               <span className="mt-2 text-xs font-medium text-slate-700">
                 Click to select disaster image
               </span>
@@ -164,6 +170,7 @@ export function ImageUploadForm({ onUploaded }: ImageUploadFormProps) {
                 JPEG, PNG, WebP, or TIFF (max 25 MB)
               </span>
               <input
+                id="imagery-file-input"
                 ref={fileInputRef}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/tiff,.jpg,.jpeg,.png,.webp,.tif,.tiff"

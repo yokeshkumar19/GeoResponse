@@ -73,9 +73,11 @@ export function TopBar({
 
       <div className="flex items-center gap-2.5">
         <div
+          role="status"
+          aria-live="polite"
           className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-xs font-medium ${statusConfig.badge}`}
         >
-          <span className={`h-2 w-2 rounded-full ${statusConfig.dot}`} />
+          <span className={`h-2 w-2 rounded-full ${statusConfig.dot}`} aria-hidden="true" />
           <span>{statusConfig.label}</span>
         </div>
 
@@ -83,6 +85,7 @@ export function TopBar({
           type="button"
           onClick={onRefresh}
           disabled={isRefreshing}
+          aria-label="Sync backend connectivity"
           className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50 transition-colors"
           title="Refresh backend connectivity"
         >

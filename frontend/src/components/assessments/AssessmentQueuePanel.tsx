@@ -273,6 +273,7 @@ export function AssessmentQueuePanel({
               <button
                 type="button"
                 onClick={() => setShowCreate(false)}
+                aria-label="Close submit assessment form"
                 className="text-slate-400 hover:text-slate-700"
               >
                 <X className="h-4 w-4" />
@@ -473,6 +474,7 @@ export function AssessmentQueuePanel({
                             onClick={() => void handleDelete(rec.assessment_id)}
                             className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
                             title="Delete assessment"
+                            aria-label={`Delete assessment ${rec.assessment_id}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
